@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Atari Breakout Simple - High Score</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        #record-caja {
+            width: 360px;
+            margin: 0 auto 10px auto;
+            padding: 8px;
+            background-color: #222;
+            border: 1px solid #ffa502;
+            border-radius: 5px;
+            color: #ffa502;
+            font-size: 18px;
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+        #marcador {
+            width: 360px;
+            margin: 0 auto 10px auto;
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        #pantalla {
+            width: 360px;
+            height: 420px;
+            background-color: #000;
+            border: 3px solid #ff4757;
+            margin: 15px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        #paleta {
+            width: 80px;
+            height: 12px;
+            background-color: #ffffff;
+            position: absolute;
+            bottom: 15px;
+            left: 140px;
+            border-radius: 4px;
+        }
+        #pelota {
+            width: 14px;
+            height: 14px;
+            background-color: #ffff00;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 30px;
+            left: 173px;
+        }
+        .ladrillo {
+            width: 52px;
+            height: 16px;
+            position: absolute;
+            border-radius: 3px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #ff4757;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="record-caja">
+        🏆 Récord: <span id="record-nombre">Nadie</span> - <span id="record-puntos">0</span> pts
+    </div>
+
+    <div id="marcador">
+        <span>Puntos: <span id="puntos">0</span></span>
+        <span>Vidas: <span id="vidas">❤️❤️❤️</span></span>
+    </div>
+
+    <button onclick="empezar()">Empezar Partida</button>
+
+    <div id="pantalla">
+        <div id="paleta"></div>
+        <div id="pelota"></div>
+    </div>
+
+    <p>Mueve la barra con el <strong>Ratón</strong> o las <strong>Flechas (Izq / Der)</strong>.</p>
+
+    <script>
+        var pantalla = document.getElementById("pantalla");
+        var paleta = document.getElementById("paleta");
+        var pelota = document.getElementById("pelota");
+        var textoPuntos = document.getElementById("puntos");
+        var textoVidas = document.getElementById("vidas");
+        var textoRecordNombre = document.getElementById("record-nombre");
+        var textoRecordPuntos = document.getElementById("record-puntos");
+
+        var paletaX = 140;
+        var pelotaX = 173;
+        var pelotaY = 360;
+        var velX = 3;
+        var velY = -3;
+        var puntos = 0;
+        var vidas = 3;
+        var ladrillos = [];
+        var bucle = null;
+        var jugando = false;
+
+        // Cargar High Score guardado (si existe)
+        var recordPuntos = parseInt(localStorage.getItem("breakout_record_puntos")) || 0;
+        var recordNombre = localStorage.getItem("breakout_record_nombre") || "Nadie";
+        textoRecordPuntos.innerText = recordPuntos;
+        textoRecordNombre.innerText = recordNombre;
+
+        var colores = ["#ff4757", "#ffa502", "#2ed573", "#1e90ff"];
+
+        // Mover paleta con el ratón
+        pantalla.onmousemove = function(e) {
+            if (!jugando) return;
+            var rect = pantalla.getBoundingClientRect();
+            paletaX = e.clientX - rect.left - 40;
+            if (paletaX < 0) paletaX = 0;
+            if (paletaX > 280) paletaX = 280;
+            paleta.style.left = paletaX + "px";
+        };
+
+        // Mover paleta con el teclado
+        document.onkeydown = function(e) {
+            if (!jugando) return;
+            if (e.key === "ArrowLeft" || e.key === "a") {
+                paletaX = Math.max(0, paletaX - 20);
+            }
+            if (e.key === "ArrowRight" || e.key === "d") {
+                paletaX = Math.min(280, paletaX + 20);
+            }
+            paleta.style.left = paletaX + "px";
+        };
+
+        function actualizarVidasVisual() {
+            var corazones = "";
+            for (var i = 0; i < vidas; i++) {
+                corazones += "❤️";
+            }
+            textoVidas.innerText = corazones || "💀";
+        }
+
+        function comprobarRecord() {
+            if (puntos > recordPuntos) {
+                var nuevoNombre = prompt("🎉 ¡NUEVO RÉCORD (" + puntos + " pts)! Escribe tu nombre:");
+                if (!nuevoNombre || nuevoNombre.trim() === "") {
+                    nuevoNombre = "Anónimo";
+                }
+                recordPuntos = puntos;
+                recordNombre = nuevoNombre.trim();
+
+                // Guardar en el navegador
+                localStorage.setItem("breakout_record_puntos", recordPuntos);
+                localStorage.setItem("breakout_record_nombre", recordNombre);
+
+                textoRecordPuntos.innerText = recordPuntos;
+                textoRecordNombre.innerText = recordNombre;
+            }
+        }
+
+        function centrarPelotaYPaleta() {
+            paletaX = 140;
+            paleta.style.left = paletaX + "px";
+
+            pelotaX = 173;
+            pelotaY = 360;
+            velX = (Math.random() > 0.5 ? 3 : -3);
+            velY = -3;
+
+            pelota.style.left = pelotaX + "px";
+            pelota.style.top = pelotaY + "px";
+        }
+
+        function empezar() {
+            var viejos = document.querySelectorAll(".ladrillo");
+            for (var i = 0; i < viejos.length; i++) {
+                viejos[i].remove();
+            }
+
+            ladrillos = [];
+            puntos = 0;
+            vidas = 3;
+            textoPuntos.innerText = puntos;
+            actualizarVidasVisual();
+
+            centrarPelotaYPaleta();
+            jugando = true;
+
+            // Crear 4 filas de 6 ladrillos
+            for (var fila = 0; fila < 4; fila++) {
+                for (var col = 0; col < 6; col++) {
+                    var div = document.createElement("div");
+                    div.className = "ladrillo";
+                    div.style.backgroundColor = colores[fila];
+
+                    var x = 10 + col * 57;
+                    var y = 25 + fila * 24;
+                    div.style.left = x + "px";
+                    div.style.top = y + "px";
+                    pantalla.appendChild(div);
+
+                    ladrillos.push({ el: div, x: x, y: y, activo: true });
+                }
+            }
+
+            clearInterval(bucle);
+            bucle = setInterval(actualizar, 20);
+        }
+
+        function actualizar() {
+            pelotaX += velX;
+            pelotaY += velY;
+
+            // Rebote en paredes izquierda y derecha
+            if (pelotaX <= 0 || pelotaX >= 346) {
+                velX = -velX;
+            }
+
+            // Rebote en el techo
+            if (pelotaY <= 0) {
+                velY = -velY;
+            }
+
+            // Rebote en la paleta blanca
+            if (pelotaY >= 380 && pelotaY <= 395 && pelotaX >= paletaX - 10 && pelotaX <= paletaX + 80) {
+                velY = -Math.abs(velY);
+                var centroPaleta = paletaX + 40;
+                velX = (pelotaX - centroPaleta) * 0.12;
+            }
+
+            // Si cae al fondo, resta 1 vida
+            if (pelotaY > 415) {
+                vidas--;
+                actualizarVidasVisual();
+
+                if (vidas <= 0) {
+                    jugando = false;
+                    clearInterval(bucle);
+                    alert("GAME OVER. Te quedaste sin vidas. Puntos: " + puntos);
+                    comprobarRecord();
+                    return;
+                } else {
+                    centrarPelotaYPaleta();
+                    return;
+                }
+            }
+
+            // Comprobar choques con los ladrillos
+            var activos = 0;
+            for (var i = 0; i < ladrillos.length; i++) {
+                var l = ladrillos[i];
+                if (!l.activo) continue;
+                activos++;
+
+                if (pelotaX + 14 > l.x && pelotaX < l.x + 52 && pelotaY + 14 > l.y && pelotaY < l.y + 16) {
+                    l.activo = false;
+                    l.el.remove();
+                    velY = -velY;
+                    activos--;
+
+                    puntos += 10;
+                    textoPuntos.innerText = puntos;
+                    break;
+                }
+            }
+
+            // Si no quedan ladrillos, ganas
+            if (activos === 0) {
+                jugando = false;
+                clearInterval(bucle);
+                alert("¡VICTORIA! Has roto todos los ladrillos con " + vidas + " vida(s) restante(s).");
+                comprobarRecord();
+                return;
+            }
+
+            pelota.style.left = pelotaX + "px";
+            pelota.style.top = pelotaY + "px";
+        }
+    </script>
+
+</body>
+</html>
