@@ -1,297 +1,1033 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Atari Breakout Simple - High Score</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #111;
-            color: white;
-            text-align: center;
-            margin: 0;
-            padding: 20px;
-        }
-        #record-caja {
-            width: 360px;
-            margin: 0 auto 10px auto;
-            padding: 8px;
-            background-color: #222;
-            border: 1px solid #ffa502;
-            border-radius: 5px;
-            color: #ffa502;
-            font-size: 18px;
-            font-weight: bold;
-            box-sizing: border-box;
-        }
-        #marcador {
-            width: 360px;
-            margin: 0 auto 10px auto;
-            display: flex;
-            justify-content: space-between;
-            font-size: 20px;
-            font-weight: bold;
-        }
-        #pantalla {
-            width: 360px;
-            height: 420px;
-            background-color: #000;
-            border: 3px solid #ff4757;
-            margin: 15px auto;
-            position: relative;
-            overflow: hidden;
-        }
-        #paleta {
-            width: 80px;
-            height: 12px;
-            background-color: #ffffff;
-            position: absolute;
-            bottom: 15px;
-            left: 140px;
-            border-radius: 4px;
-        }
-        #pelota {
-            width: 14px;
-            height: 14px;
-            background-color: #ffff00;
-            border-radius: 50%;
-            position: absolute;
-            bottom: 30px;
-            left: 173px;
-        }
-        .ladrillo {
-            width: 52px;
-            height: 16px;
-            position: absolute;
-            border-radius: 3px;
-        }
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            background-color: #ff4757;
-            color: white;
-            font-weight: bold;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>putupaula</title>
+
+<style>
+
+/* =========================
+   BASIC PAGE
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 10px;
+    background: url("https://files.catbox.moe/h55ux5.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+    font-family: Arial, Verdana, sans-serif;
+    font-size: 13px;
+}
+
+a {
+    color: #ff3333;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/* =========================
+   MAIN PROFILE
+   ========================= */
+
+.profile {
+    width: 900px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   PROFILE HEADER
+   ========================= */
+
+.profile-header {
+    border: 1px solid #808080;
+    border-radius: 5px;
+    background: linear-gradient(#535353 0%, #000 25%);
+    padding: 12px;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 2px 1px 0 #000;
+    box-shadow:
+        inset 0 0 0 1px #555,
+        inset 0 0 10px 2px #535353;
+}
+
+.profile-pic {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border: 2px ridge #555;
+}
+
+.profile-header-info {
+    flex: 1;
+}
+
+.profile-header-info h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    color: #fff;
+    text-shadow: 2px 1px 0 #000;
+}
+
+.tagline {
+    margin: 5px 0;
+    font-style: italic;
+    color: #fff;
+}
+
+.online {
+    color: #fff;
+    font-weight: bold;
+}
+
+.mood {
+    margin-top: 8px;
+    color: #fff;
+}
+
+.profile-links {
+    margin-top: 12px;
+}
+
+
+/* =========================
+   TWO COLUMN LAYOUT
+   ========================= */
+
+.profile-columns {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 10px;
+    align-items: start;
+}
+
+
+/* =========================
+   DARK SPACEHEY BOXES
+   ========================= */
+
+.profile-box {
+    border: 1px solid #808080;
+    border-radius: 5px 5px 0 0;
+    background: #000;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 2px 1px 0 #000;
+
+    box-shadow:
+        inset 0 0 0 1px #555,
+        inset 0 0 10px 2px #333;
+}
+
+.profile-box-title {
+    background: linear-gradient(#535353 0%, #000 60%);
+    border-bottom: 1px solid #808080;
+    border-radius: 5px 5px 0 0;
+    padding: 6px 8px;
+    font-weight: bold;
+    font-size: 13px;
+    color: #fff;
+    text-shadow: 2px 1px 0 #000;
+}
+
+.profile-box-content {
+    padding: 8px;
+    color: #fff;
+}
+
+.profile-box p,
+.profile-box td,
+.profile-box li,
+.profile-box-content,
+.blurb-section {
+    color: #fff;
+}
+
+
+/* =========================
+   CONTACT BOX
+   ========================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.contact-grid a {
+    display: block;
+    padding: 5px 3px;
+}
+
+
+/* =========================
+   URL BOX
+   ========================= */
+
+.url-box {
+    padding: 8px;
+    word-break: break-all;
+    color: #fff;
+}
+
+.url-box strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #fff;
+}
+
+
+/* =========================
+   INTERESTS
+   ========================= */
+
+.interest-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #000;
+    color: #fff;
+}
+
+.interest-table td {
+    border: 1px solid #555;
+    padding: 6px;
+    vertical-align: top;
+    background: #111;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.interest-table td:first-child {
+    width: 75px;
+    background: linear-gradient(#535353 0%, #000 60%);
+    color: #fff;
+    font-weight: bold;
+}
+
+
+/* =========================
+   LINKS
+   ========================= */
+
+.link-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.link-list li {
+    margin: 4px 0;
+}
+
+
+/* =========================
+   BLOG
+   ========================= */
+
+.blog-entry {
+    padding: 8px;
+    color: #fff;
+}
+
+.blog-entry-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+
+/* =========================
+   BLURBS
+   ========================= */
+
+.blurb-section {
+    padding: 8px;
+    border-bottom: 1px solid #555;
+    color: #fff;
+}
+
+.blurb-section:last-child {
+    border-bottom: none;
+}
+
+.blurb-section h3 {
+    font-size: 13px;
+    margin: 0 0 6px;
+    color: #fff;
+}
+
+
+/* =========================
+   ABOUT ME IMAGES
+   ========================= */
+
+.blurb-section img {
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+
+/* =========================
+   FRIEND SPACE
+   ========================= */
+
+.friend-space {
+    margin-top: 10px;
+}
+
+.friend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.friend {
+    text-align: center;
+    color: #fff;
+}
+
+.friend img {
+    display: block;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin: 0 auto 4px;
+    border: 2px ridge #555;
+}
+
+.friend-name {
+    font-size: 12px;
+}
+
+
+/* =========================
+   COMMENTS
+   ========================= */
+
+.comment {
+    padding: 8px;
+    border-bottom: 1px solid #555;
+    color: #fff;
+}
+
+.comment:last-child {
+    border-bottom: none;
+}
+
+.comment-user {
+    font-weight: bold;
+    color: #fff;
+}
+
+.comment-date {
+    color: #aaa;
+    font-size: 11px;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 15px;
+    color: #aaa;
+}
+
+
+/* =========================
+   ONLINE GIF
+   ========================= */
+
+.online {
+    content: url("https://piskel-imgstore-b.appspot.com/img/d3b7cb45-1598-11ef-9f55-df0ff6408ecc.gif");
+    background-repeat: no-repeat;
+    background-position: -15% 75%;
+    z-index: 2;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 700px) {
+
+    .profile-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header {
+        flex-direction: column;
+    }
+
+    .profile-pic {
+        width: 130px;
+        height: 130px;
+    }
+
+    .friend-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+</style>
 </head>
+
+
 <body>
 
-    <div id="record-caja">
-        🏆 Récord: <span id="record-nombre">Nadie</span> - <span id="record-puntos">0</span> pts
+<div class="profile">
+
+
+    <!-- =====================
+         PROFILE HEADER
+         ===================== -->
+
+    <div class="profile-header">
+
+        <img
+            class="profile-pic"
+            src="https://i.imgur.com/NPRwNwd.png"
+            alt="putupaula">
+
+        <div class="profile-header-info">
+
+            <h1>putupaula</h1>
+
+            <p class="tagline">
+                "you deserve a dead girl"
+            </p>
+
+            <p>
+                I'm 20, Made in Argentina and living in Shitaly
+            </p>
+
+            <p class="online">
+                ● ONLINE!
+            </p>
+
+            <p class="mood">
+                <strong>Mood:</strong>
+                AHHHHHHHH IT BURNS
+            </p>
+
+            <div class="profile-links">
+
+                View my:
+                <a href="https://uptuunogood.neocities.org/Blogs">Blog</a>
+                |
+                <a href="https://uptuunogood.neocities.org/Guestbook">Guestbook</a>
+                <a href="https://uptuunogood.neocities.org/Breakout">Breakout</a>
+            </div>
+
+        </div>
+
     </div>
 
-    <div id="marcador">
-        <span>Puntos: <span id="puntos">0</span></span>
-        <span>Vidas: <span id="vidas">❤️❤️❤️</span></span>
+
+
+    <!-- =====================
+         COLUMNS
+         ===================== -->
+
+    <div class="profile-columns">
+
+
+        <!-- =================
+             LEFT COLUMN
+             ================= -->
+
+        <aside>
+
+
+            <!-- CONTACTING -->
+
+            <div class="profile-box">
+
+                <div class="profile-box-title">
+                    Contact Me
+                </div>
+
+                <div class="profile-box-content">
+
+                    <div class="contact-grid">
+
+                        <p >You don't =D</p>
+                        
+
+                        
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+      
+            <!-- LINKS -->
+
+            <div class="profile-box">
+
+                <div class="profile-box-title">
+                    putupaula's Links
+                </div>
+
+                <div class="profile-box-content">
+
+                    <ul class="link-list">
+
+                        <li>
+                            <a href="https://www.last.fm/user/putupaula">
+                                Last.fm
+                            </a>
+                            <br>
+                            <a href="https://letterboxd.com/putupaula/">
+                                Letterboxd
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- MUSIC -->
+
+            <div class="profile-box">
+
+                <div class="profile-box-title">
+                    Currently Playing
+                </div>
+
+                <div class="profile-box-content">
+
+                    
+                 <a href="https://www.last.fm/user/putupaula">
+  <img src="https://lastfm-recently-played.vercel.app/api?user=putupaula&t=123" width="280px" height="auto"/>
+</a>
+
+
+                       
+
+                  
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =================
+             RIGHT COLUMN
+             ================= -->
+
+        <main>
+
+
+            <!-- INTERESTS -->
+
+            <div class="profile-box">
+
+                <div class="profile-box-title">
+                    putupaula's Interests
+                </div>
+
+                <table class="interest-table">
+
+                    <tr>
+
+                        <td>General</td>
+
+                        <td>
+
+                            I really enjoy watching movies with my friends
+                            while shitposting.
+
+                            <br><br>
+
+                            Most of my time is spent reading, hours upon
+                            hours staring at my phone under my blanket
+                            (usually with music or i get tism).
+
+                            <br><br>
+
+                            Avid enjoyer of the arts, if only watching them
+                             <br><br>
+                            I ALSO LOVE RED HAIRED B1TCH3S
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Games</td>
+
+                        <td>
+
+                            Alice Madness Returns, Age of Empires,
+                            Rollercoaster Tycoon, Simcity, Zuma,
+                            Battlefield 2, Btd6, Fire Emblem,
+                            Yggdra Union, Dredge, TCOAAL,
+                            Soul Nomad, Yume Nikki, Portal,
+                            Webfishing, Slay The Spire, League, etc
+                         <img src="   https://external-media.spacehey.net/media/saqldciqjM3_DvtYzSoNZuMe8V2KXTOpzIqzmrcpUjGE=/https://media1.tenor.com/m/wnNV_YgO8cwAAAAC/julia-coffin-of-andy-and-leyley.gif" width="270"
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Music</td>
+
+                        <td>
+
+                            My fav albums are You'd Prefer an Astronaut, Fantastic Planet, Caskets for Two, The Protomen, El Monstruo, Honey I Need You, and many more!111!
+
+                            <br><br>
+
+                            Reall:Deadd:Love is the song playing right now btw
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Movies</td>
+
+                        <td>
+
+                            Cat's dead, details later.
+
+                            <br><br>
+<img src="https://external-media.spacehey.net/media/sKHmU_f93BkvOEFOWOTFdIk4H4KvhOfH2qAmX-y2KE6E=/https://media1.tenor.com/m/QdLoBfNjrj4AAAAd/herbert-west-reanimator.gif" width="300">
+<br>
+<img src="https://external-media.spacehey.net/media/sdjf-MI_oVEfUAsUEmjTravtMSP57GMcDrPCKq83l0kU=/https://alicehorrorshow.neocities.org/blinkies/1reanimator.gif" width="300">
+<br>
+                            Don't tell anyone but fav movie is
+                            Avatar 2009.
+<iframe
+    title="Letterboxd Diary"
+    width="100%"
+    height="400"
+    style="border: 0; background: #071a2b; border-radius: .5rem;"
+    src="https://lb-embed-content.bokonon.dev?username=putupaula">
+</iframe>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Television</td>
+
+                        <td>
+
+                            I used to watch a lot of anime,
+                            not so much now.
+
+                            <br><br>
+
+                            Mostly crime shows or whatever
+                            seems interesting.
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Books</td>
+
+                        <td>
+
+                            I read a lot of dumb chinese novels,
+                            a tiny bit of poetry and other
+                            miscellaneous stuff like manga or manhwa.
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Heroes</td>
+
+                        <td>
+
+                            ANYONE THAT ACHIEVES IMMORTALITY 
+                            <br>
+<img src="https://external-media.spacehey.net/media/sZRNV9j5Fa7owmk9c3WYa--GzIzYH_GsGwj9NR7UqmjQ=/https://alicehorrorshow.neocities.org/coolskull.gif"
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- BLOG -->
+
+            <div class="profile-box">
+
+                <div class="profile-box-title">
+                    putupaula's Latest Blog Entries
+                </div>
+
+                <div class="blog-entry">
+
+                    <div class="blog-entry-title">
+                        Some Chinese bands i love
+                    </div>
+
+                    <a href="https://uptuunogood.neocities.org/Blogs">
+                        View more
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BLURBS -->
+
+            <div class="profile-box">
+
+                <div class="profile-box-title">
+                    About me
+                </div>
+
+
+                <div class="blurb-section">
+
+                    
+
+                    <p>
+                        I enjoy making this website with retardcode
+                    </p>
+
+                    <br>
+
+
+                    <!-- YANDERE QUIZ -->
+
+                    <a href="https://www.theotaku.com/quizzes/view/4097/what_dere_type_are_you%3F">
+
+                        <img
+                            src="http://www.theotaku.com/guru_results/4097_Yandere.jpg"
+                            alt="What Dere Type Are You?"
+                            style="max-width:100%;"
+                        >
+
+                    </a>
+
+                    <br><br>
+
+
+                    <!-- BLINKIES -->
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/blinkies/braindamage.gif"
+                        alt=""
+                        style="height:20px; width:140px;"
+                    >
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/blinkies/abductable.gif"
+                        alt=""
+                        style="height:20px; width:140px;"
+                    >
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/blinkies/chainsaw.gif"
+                        alt=""
+                        style="height:20px; width:140px;"
+                    >
+
+                    <br><br>
+
+
+                    <!-- BUTTONS -->
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/buttons/jesus_now.gif"
+                        alt=""
+                        style="width:80px;"
+                    >
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/buttons/slash.gif"
+                        alt=""
+                        style="width:80px;"
+                    >
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/buttons/gaywebring.gif"
+                        alt=""
+                        style="width:80px;"
+                    >
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/buttons/bestviewedcomp.gif"
+                        alt=""
+                        style="width:80px;"
+                    >
+
+                    <img
+                        src="https://alicehorrorshow.neocities.org/buttons/rorikon.gif"
+                        alt=""
+                        style="width:80px;"
+                    >
+
+                    <br><br>
+                    <img src="https://files.catbox.moe/nwk3gb.png">
+
+                    <!-- FAIRY QUIZ -->
+
+                    <a
+                        href="http://www.springhole.net"
+                        target="SH.net"
+                    >
+
+                        <img
+                            src="http://i213.photobucket.com/albums/cc224/SyeraMiktayee/QuizPics/whatfairy_snowfairy.gif"
+                            alt="Fairy quiz"
+                            style="max-width:100%;"
+                        >
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
     </div>
 
-    <button onclick="empezar()">Empezar Partida</button>
 
-    <div id="pantalla">
-        <div id="paleta"></div>
-        <div id="pelota"></div>
+
+    <!-- =====================
+         FRIEND SPACE
+         ===================== -->
+
+    <div class="profile-box friend-space">
+
+        <div class="profile-box-title">
+            putupaula's visitors from outer space
+        </div>
+
+        <div class="profile-box-content">
+
+            <p>
+                putupaula's best friends!!111!
+            </p>
+
+            <div class="friend-grid">
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/j27OcZu.jpeg"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        G UNIT
+                    </a>
+
+                </div>
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/JT0wHrk.png"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        ✧.* TAIWANFAG * ˚ ✦
+                    </a>
+
+                </div>
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/oW5ebJa.jpeg"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        my ex
+                    </a>
+
+                </div>
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/gwaiLN4.jpeg"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        PLACEHOLDER
+                    </a>
+
+                </div>
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/9uy5f4A.jpeg"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        RADIATION ☣
+                    </a>
+
+                </div>
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/6Ss9SpV.jpeg"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        POISON
+                    </a>
+
+                </div>
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/t36IMOG.jpeg"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        WHORES
+                    </a>
+
+                </div>
+
+
+                <div class="friend">
+
+                    <img
+                        src="https://i.imgur.com/q63C4xF.gif"
+                        alt=""
+                    >
+
+                    <a
+                        class="friend-name"
+                        href="#"
+                    >
+                        NORMAL DUDE
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
     </div>
 
-    <p>Mueve la barra con el <strong>Ratón</strong> o las <strong>Flechas (Izq / Der)</strong>.</p>
-    <a href="https://uptuunogood.neocities.org"> Pagina neocities </a>    
-    <script>
-        var pantalla = document.getElementById("pantalla");
-        var paleta = document.getElementById("paleta");
-        var pelota = document.getElementById("pelota");
-        var textoPuntos = document.getElementById("puntos");
-        var textoVidas = document.getElementById("vidas");
-        var textoRecordNombre = document.getElementById("record-nombre");
-        var textoRecordPuntos = document.getElementById("record-puntos");
 
-        var paletaX = 140;
-        var pelotaX = 173;
-        var pelotaY = 360;
-        var velX = 3;
-        var velY = -3;
-        var puntos = 0;
-        var vidas = 3;
-        var ladrillos = [];
-        var bucle = null;
-        var jugando = false;
+</div>
 
-        // Cargar High Score guardado (si existe)
-        var recordPuntos = parseInt(localStorage.getItem("breakout_record_puntos")) || 0;
-        var recordNombre = localStorage.getItem("breakout_record_nombre") || "Nadie";
-        textoRecordPuntos.innerText = recordPuntos;
-        textoRecordNombre.innerText = recordNombre;
 
-        var colores = ["#ff4757", "#ffa502", "#2ed573", "#1e90ff"];
+<!-- =========================
+     HIDDEN SOUNDCLOUD PLAYER
+     ========================= -->
+     
 
-        // Mover paleta con el ratón
-        pantalla.onmousemove = function(e) {
-            if (!jugando) return;
-            var rect = pantalla.getBoundingClientRect();
-            paletaX = e.clientX - rect.left - 40;
-            if (paletaX < 0) paletaX = 0;
-            if (paletaX > 280) paletaX = 280;
-            paleta.style.left = paletaX + "px";
-        };
+<iframe
+    width="1"
+    height="1"
+    scrolling="no"
+    frameborder="no"
+    allow="autoplay"
+    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2410396311&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false&amp;loop=true">
+</iframe>
 
-        // Mover paleta con el teclado
-        document.onkeydown = function(e) {
-            if (!jugando) return;
-            if (e.key === "ArrowLeft" || e.key === "a") {
-                paletaX = Math.max(0, paletaX - 20);
-            }
-            if (e.key === "ArrowRight" || e.key === "d") {
-                paletaX = Math.min(280, paletaX + 20);
-            }
-            paleta.style.left = paletaX + "px";
-        };
-
-        function actualizarVidasVisual() {
-            var corazones = "";
-            for (var i = 0; i < vidas; i++) {
-                corazones += "❤️";
-            }
-            textoVidas.innerText = corazones || "💀";
-        }
-
-        function comprobarRecord() {
-            if (puntos > recordPuntos) {
-                var nuevoNombre = prompt("🎉 ¡NUEVO RÉCORD (" + puntos + " pts)! Escribe tu nombre:");
-                if (!nuevoNombre || nuevoNombre.trim() === "") {
-                    nuevoNombre = "Anónimo";
-                }
-                recordPuntos = puntos;
-                recordNombre = nuevoNombre.trim();
-
-                // Guardar en el navegador
-                localStorage.setItem("breakout_record_puntos", recordPuntos);
-                localStorage.setItem("breakout_record_nombre", recordNombre);
-
-                textoRecordPuntos.innerText = recordPuntos;
-                textoRecordNombre.innerText = recordNombre;
-            }
-        }
-
-        function centrarPelotaYPaleta() {
-            paletaX = 140;
-            paleta.style.left = paletaX + "px";
-
-            pelotaX = 173;
-            pelotaY = 360;
-            velX = (Math.random() > 0.5 ? 3 : -3);
-            velY = -3;
-
-            pelota.style.left = pelotaX + "px";
-            pelota.style.top = pelotaY + "px";
-        }
-
-        function empezar() {
-            var viejos = document.querySelectorAll(".ladrillo");
-            for (var i = 0; i < viejos.length; i++) {
-                viejos[i].remove();
-            }
-
-            ladrillos = [];
-            puntos = 0;
-            vidas = 3;
-            textoPuntos.innerText = puntos;
-            actualizarVidasVisual();
-
-            centrarPelotaYPaleta();
-            jugando = true;
-
-            // Crear 4 filas de 6 ladrillos
-            for (var fila = 0; fila < 4; fila++) {
-                for (var col = 0; col < 6; col++) {
-                    var div = document.createElement("div");
-                    div.className = "ladrillo";
-                    div.style.backgroundColor = colores[fila];
-
-                    var x = 10 + col * 57;
-                    var y = 25 + fila * 24;
-                    div.style.left = x + "px";
-                    div.style.top = y + "px";
-                    pantalla.appendChild(div);
-
-                    ladrillos.push({ el: div, x: x, y: y, activo: true });
-                }
-            }
-
-            clearInterval(bucle);
-            bucle = setInterval(actualizar, 20);
-        }
-
-        function actualizar() {
-            pelotaX += velX;
-            pelotaY += velY;
-
-            // Rebote en paredes izquierda y derecha
-            if (pelotaX <= 0 || pelotaX >= 346) {
-                velX = -velX;
-            }
-
-            // Rebote en el techo
-            if (pelotaY <= 0) {
-                velY = -velY;
-            }
-
-            // Rebote en la paleta blanca
-            if (pelotaY >= 380 && pelotaY <= 395 && pelotaX >= paletaX - 10 && pelotaX <= paletaX + 80) {
-                velY = -Math.abs(velY);
-                var centroPaleta = paletaX + 40;
-                velX = (pelotaX - centroPaleta) * 0.12;
-            }
-
-            // Si cae al fondo, resta 1 vida
-            if (pelotaY > 415) {
-                vidas--;
-                actualizarVidasVisual();
-
-                if (vidas <= 0) {
-                    jugando = false;
-                    clearInterval(bucle);
-                    alert("GAME OVER. Te quedaste sin vidas. Puntos: " + puntos);
-                    comprobarRecord();
-                    return;
-                } else {
-                    centrarPelotaYPaleta();
-                    return;
-                }
-            }
-
-            // Comprobar choques con los ladrillos
-            var activos = 0;
-            for (var i = 0; i < ladrillos.length; i++) {
-                var l = ladrillos[i];
-                if (!l.activo) continue;
-                activos++;
-
-                if (pelotaX + 14 > l.x && pelotaX < l.x + 52 && pelotaY + 14 > l.y && pelotaY < l.y + 16) {
-                    l.activo = false;
-                    l.el.remove();
-                    velY = -velY;
-                    activos--;
-
-                    puntos += 10;
-                    textoPuntos.innerText = puntos;
-                    break;
-                }
-            }
-
-            // Si no quedan ladrillos, ganas
-            if (activos === 0) {
-                jugando = false;
-                clearInterval(bucle);
-                alert("¡VICTORIA! Has roto todos los ladrillos con " + vidas + " vida(s) restante(s).");
-                comprobarRecord();
-                return;
-            }
-
-            pelota.style.left = pelotaX + "px";
-            pelota.style.top = pelotaY + "px";
-        }
-    </script>
 
 </body>
 </html>
