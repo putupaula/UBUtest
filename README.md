@@ -1,3 +1,7 @@
+ESTA BRANCH ES COMIENZA CON EL INDEX DE MI PAGINA WEB, dentro hay un link que redirecciona a esta con el juego hosteado ahi
+
+
+
 El css define el body de todo el texto y añade tags para la caja de record, marcador, pantalla, paleta, pelota, ladrillo y botón
 define estos con width, heigth, padding, color, bordes, fuentes, etc.
 
